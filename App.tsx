@@ -1,45 +1,40 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React, { useState } from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  View,
+  Text,
+  Button,
+  StyleSheet,
+  ScrollView,
+} from 'react-native';
+
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Boxes from './components/Boxes';
+import ScrollableBoxes from './components/ScrollableBoxes';
+import Card from './components/Card';
+import { useColorScheme } from 'react-native';
+import ChatProfiles from './components/ChatProfiles';
+import ActionCard from './components/ActionCard';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+   const theme = useColorScheme();
+    const isDarkMode = theme === 'dark';
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <SafeAreaView  >
+      <ScrollView
+      style={{backgroundColor: isDarkMode? '#000':'#fff'}} 
+      showsVerticalScrollIndicator={false}>
+        <Boxes/>
+        <ScrollableBoxes/>
+        <Card/>
+        <ChatProfiles/>
+        <ActionCard/>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+ 
 });
 
 export default App;
